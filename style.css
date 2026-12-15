@@ -49,6 +49,11 @@ body {
   top: 72px;
 }
 
+.name-wrap {
+  position: relative;
+  display: inline-block;
+}
+
 .name {
   margin: 0;
   font-size: var(--fs-name);
@@ -56,8 +61,29 @@ body {
   line-height: 1.2;
 }
 
+/* Stars orbiting the name. The orbit's origin sits at the center of the name. */
+.orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;   /* centers each star on its position */
+  fill: var(--ink);
+  will-change: transform, opacity;
+}
+
 .tagline {
-  margin: 4px 0 0;
+  margin: 30px 0 0;   /* extra space so the ring clears the tagline */
   font-size: var(--fs-tagline);
   font-weight: 400;
   line-height: 1.2;
