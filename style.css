@@ -1,0 +1,179 @@
+/* ---------- Tokens (taken from the Figma template) ---------- */
+:root {
+  --bg: #ffffff;
+  --ink: #000000;
+  --overlay-bg: #ffbcbc;   /* pink overlay frame */
+  --panel-bg: #dcffbf;     /* green placeholder panels: replace with your project images */
+
+  --font: "Martian Mono", ui-monospace, Menlo, Consolas, monospace;
+  --fs-name: 29px;
+  --fs-tagline: 19px;
+  --fs-body: 13px;
+
+  --gap: 16px;
+  --border: 1px solid var(--ink);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Page layout ---------- */
+.page {
+  display: grid;
+  grid-template-columns: 350px minmax(0, 1fr);
+  column-gap: 52px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 72px 28px 72px 68px;
+  align-items: start;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+  position: sticky;
+  top: 72px;
+}
+
+.name {
+  margin: 0;
+  font-size: var(--fs-name);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.tagline {
+  margin: 4px 0 0;
+  font-size: var(--fs-tagline);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.block { display: flex; flex-direction: column; gap: 18px; }
+
+.block-title {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.entry {
+  margin: 0;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Project grid ---------- */
+/* Column ratios and heights follow the 943px frame in Figma. */
+.grid {
+  display: grid;
+  grid-template-columns: 247fr 107fr 247fr 230fr;
+  grid-template-rows: 322px 213px 132px 200px;
+  gap: var(--gap);
+}
+
+.tile {
+  display: block;
+  padding: 0;
+  background: transparent;
+  border: var(--border);
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: background-color 0.15s ease;
+}
+.tile:hover,
+.tile:focus-visible { background: var(--panel-bg); outline: none; }
+
+.tile-a { grid-column: 1 / 3; grid-row: 1; }
+.tile-b { grid-column: 3 / 5; grid-row: 1; }
+.tile-c { grid-column: 1;     grid-row: 2; }
+.tile-d { grid-column: 2 / 4; grid-row: 2; }
+.tile-e { grid-column: 4;     grid-row: 2; }
+.tile-f { grid-column: 1 / 3; grid-row: 3 / 5; }
+.tile-g { grid-column: 3 / 5; grid-row: 3; }
+
+/* ---------- Overlay ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.6);
+  z-index: 10;
+}
+.overlay[hidden] { display: none; }
+
+.overlay-card {
+  position: relative;
+  width: min(937px, 100%);
+  height: min(714px, 100%);
+  background: var(--overlay-bg);
+  border: var(--border);
+  padding: 22px;
+}
+
+.overlay-close {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  z-index: 1;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.gallery {
+  display: flex;
+  gap: 21px;
+  height: 100%;
+  padding: 11px 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.panel {
+  flex: 0 0 338px;
+  height: 100%;
+  background: var(--panel-bg);
+  scroll-snap-align: start;
+  overflow: hidden;
+}
+.panel img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Tablet / mobile ---------- */
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: 1fr;
+    row-gap: 48px;
+    padding: 32px 20px;
+  }
+  .sidebar { position: static; }
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: none;
+    grid-auto-rows: 180px;
+  }
+  .tile-a, .tile-b, .tile-c, .tile-d, .tile-e, .tile-f, .tile-g {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .tile-a, .tile-g { grid-column: 1 / -1; }
+}

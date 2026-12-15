@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Michelle Chau — Digital Designer</title>
+  <meta name="description" content="Portfolio of Michelle Chau, digital designer based in Portland, OR." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+
+    <!-- LEFT COLUMN: intro, education, experience -->
+    <aside class="sidebar">
+      <header class="intro">
+        <h1 class="name">Michelle Chau</h1>
+        <p class="tagline">Digital Designer based in Portland, OR</p>
+      </header>
+
+      <section class="block" aria-labelledby="edu-title">
+        <h2 id="edu-title" class="block-title">Education</h2>
+        <p class="entry">
+          Portland Community College (PCC)<br />
+          Graphic Design A.S<br />
+          June 2027
+        </p>
+        <p class="entry">
+          General Assembly<br />
+          UI/UX Immersive Course<br />
+          April 2023
+        </p>
+      </section>
+
+      <section class="block" aria-labelledby="exp-title">
+        <h2 id="exp-title" class="block-title">Experience</h2>
+        <p class="entry">
+          Portland Trail Blazers<br />
+          Digital Design Internship<br />
+          Aug 2023 – July 2024
+        </p>
+        <p class="entry">
+          EXP Pack<br />
+          Freelance Design<br />
+          Nov 2025 – Present
+        </p>
+        <p class="entry">
+          Providence Portland Medical Center<br />
+          Respiratory Therapist II<br />
+          Aug 2024 – Present
+        </p>
+        <p class="entry">
+          Respiratory Therapist II<br />
+          (various locations)<br />
+          November 2012 – Present
+        </p>
+      </section>
+    </aside>
+
+    <!-- RIGHT COLUMN: project grid. Each tile opens an overlay (like the Figma prototype). -->
+    <main class="grid" aria-label="Projects">
+      <button class="tile tile-a" data-project="0" aria-label="Open project 1"></button>
+      <button class="tile tile-b" data-project="1" aria-label="Open project 2"></button>
+      <button class="tile tile-c" data-project="2" aria-label="Open project 3"></button>
+      <button class="tile tile-d" data-project="3" aria-label="Open project 4"></button>
+      <button class="tile tile-e" data-project="4" aria-label="Open project 5"></button>
+      <button class="tile tile-f" data-project="5" aria-label="Open project 6"></button>
+      <button class="tile tile-g" data-project="6" aria-label="Open project 7"></button>
+    </main>
+  </div>
+
+  <!-- PROJECT OVERLAY (from the second Figma frame) -->
+  <div class="overlay" id="overlay" hidden>
+    <div class="overlay-card" role="dialog" aria-modal="true" aria-label="Project details">
+      <button class="overlay-close" id="overlay-close" aria-label="Close project">Close ✕</button>
+      <div class="gallery" id="gallery" tabindex="0"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
