@@ -69,7 +69,8 @@ document.addEventListener("keydown", (e) => {
 });
 
 // ---------------------------------------------------------------
-// Stars orbiting the name (top-left).
+// Stars orbiting the name (top-left): small stars evenly spaced on an
+// oval that rotate around it at a steady speed.
 // Tweak these numbers to change the look.
 // ---------------------------------------------------------------
 (function () {
@@ -77,12 +78,11 @@ document.addEventListener("keydown", (e) => {
   const nameEl = document.querySelector(".name");
   if (!orbit || !nameEl) return;
 
-  const STAR_COUNT = 12;        // how many stars in the ring
-  const SECONDS_PER_TURN = 24;  // lower = faster
-  const MIN_SCALE = 0.55;       // size of stars on the "far" side of the ring
-  const MAX_SCALE = 1.25;       // size of stars on the "near" side of the ring
+  const STAR_COUNT = 22;        // how many stars on the oval
+  const SECONDS_PER_TURN = 30;  // lower = faster
   const STAR_PATH =
     "M12 1.5l3.1 6.9 7.4.8-5.5 5 1.6 7.4L12 17.8l-6.6 3.8 1.6-7.4-5.5-5 7.4-.8z";
+  // Star size is set in style.css (.star width / height).
 
   const NS = "http://www.w3.org/2000/svg";
   const stars = [];
@@ -97,26 +97,50 @@ document.addEventListener("keydown", (e) => {
     stars.push(svg);
   }
 
-  let rx = 140, ry = 38;
+  // Oval size + a lookup table of its length, so stars stay evenly spaced
+  // and move at a constant speed all the way around.
+  const STEPS = 720;
+  let rx = 140, ry = 34, table = [], total = 0;
+
+  function buildTable() {
+    table = [0];
+    let px = rx, py = 0, sum = 0;
+    for (let i = 1; i <= STEPS; i++) {
+      const a = (i / STEPS) * Math.PI * 2;
+      const x = Math.cos(a) * rx, y = Math.sin(a) * ry;
+      sum += Math.hypot(x - px, y - py);
+      table.push(sum);
+      px = x; py = y;
+    }
+    total = sum;
+  }
+
+  function angleAt(frac) {          // frac 0..1 around the oval -> angle
+    const target = frac * total;
+    let lo = 0, hi = STEPS;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (table[mid] < target) lo = mid; else hi = mid;
+    }
+    const span = table[hi] - table[lo] || 1;
+    return ((lo + (target - table[lo]) / span) / STEPS) * Math.PI * 2;
+  }
+
   function measure() {
     const r = nameEl.getBoundingClientRect();
-    // Keep the ring on screen: never extend past the left edge of the page.
-    const room = Math.max(8, r.left - 8);
-    rx = r.width / 2 + Math.min(44, room);
-    ry = r.height / 2 + 20;
+    const room = Math.max(8, r.left - 8);   // keep the oval on screen
+    rx = r.width / 2 + Math.min(40, room);
+    ry = r.height / 2 + 16;
+    buildTable();
   }
   measure();
   window.addEventListener("resize", measure);
 
-  function draw(t) {
+  function draw(turn) {             // turn = fraction of a full rotation
     for (let i = 0; i < STAR_COUNT; i++) {
-      const a = (i / STAR_COUNT) * Math.PI * 2 + t;
-      const x = Math.cos(a) * rx;
-      const y = Math.sin(a) * ry;
-      const depth = (Math.sin(a) + 1) / 2;                 // 0 = far, 1 = near
-      const scale = MIN_SCALE + (MAX_SCALE - MIN_SCALE) * depth;
-      stars[i].style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
-      stars[i].style.opacity = (0.3 + 0.7 * depth).toFixed(2);
+      const a = angleAt(((i / STAR_COUNT) + turn) % 1);
+      stars[i].style.transform =
+        `translate(${Math.cos(a) * rx}px, ${Math.sin(a) * ry}px)`;
     }
   }
 
@@ -124,10 +148,10 @@ document.addEventListener("keydown", (e) => {
   let start = null;
   function frame(now) {
     if (start === null) start = now;
-    draw(((now - start) / 1000 / SECONDS_PER_TURN) * Math.PI * 2);
+    draw(((now - start) / 1000) / SECONDS_PER_TURN);
     if (!reduceMotion.matches) requestAnimationFrame(frame);
   }
 
-  draw(0);                      // static ring first (also used for reduced motion)
+  draw(0);                          // static oval first (also for reduced motion)
   if (!reduceMotion.matches) requestAnimationFrame(frame);
 })();
